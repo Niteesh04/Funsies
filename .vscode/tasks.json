@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start WinCrypt/88 Dev Server",
+      "type": "shell",
+      "command": "npm run dev",
+      "windows": {
+        "command": "cmd /c \"if not exist node_modules (npm install) && npm run dev\""
+      },
+      "linux": {
+        "command": "[ -d node_modules ] || npm install; npm run dev"
+      },
+      "osx": {
+        "command": "[ -d node_modules ] || npm install; npm run dev"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE.*ready in|vite",
+          "endsPattern": "Local:\\s+http://localhost:3000"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Build WinCrypt/88",
+      "type": "shell",
+      "command": "npm run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Run Unit Tests",
+      "type": "shell",
+      "command": "npx tsx --test src/core/suite.test.ts",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    }
+  ]
+}

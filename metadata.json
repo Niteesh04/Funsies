@@ -1,0 +1,6 @@
+{
+  "name": "WinCrypt/88 — Cryptography & Typography Forensics Suite",
+  "description": "1980s Windows 1.0/2.0 educational cryptography, CTF cryptanalysis, and typography forensics suite with local storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

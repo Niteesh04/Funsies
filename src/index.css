@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/*
+ * WinCrypt/88 — Authentic 1980s Windows 1.0 / 2.0 EGA 16-Color System
+ * Strict Palette:
+ *   Desktop Navy:    #0000AA
+ *   Active Cyan:     #00AAAA
+ *   Silver Frame:    #AAAAAA
+ *   Pure White:      #FFFFFF
+ *   Bright Yellow:   #FFFF55
+ *   Alert Red:       #FF5555
+ *   Dark Red:        #AA0000
+ *   Pure Black:      #000000
+ *   Dark Gray:       #555555
+ *   Light Green:     #55FF55
+ */
+
+@layer base {
+  * {
+    border-radius: 0px !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0000aa;
+    color: #000000;
+    font-family: "Courier New", "Lucida Console", "Consolas", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    image-rendering: pixelated;
+  }
+}
+
+/* Classic Windows 1.0/2.0 horizontal striped title bar */
+.win-titlebar-active {
+  background-color: #00aaaa;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #00aaaa 0px,
+    #00aaaa 2px,
+    #000000 2px,
+    #000000 3px
+  );
+}
+
+.win-titlebar-inactive {
+  background-color: #aaaaaa;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #aaaaaa 0px,
+    #aaaaaa 2px,
+    #555555 2px,
+    #555555 3px
+  );
+}
+
+/* Classic flat rectangular retro button with inverted click state */
+.win-btn {
+  background-color: #aaaaaa;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 0px #ffffff, inset -2px -2px 0px #555555;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: none;
+}
+
+.win-btn:hover:not(:disabled) {
+  background-color: #ffff55;
+  color: #000000;
+}
+
+.win-btn:active:not(:disabled),
+.win-btn-active {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.win-btn:focus-visible {
+  outline: 2px dotted #000000;
+  outline-offset: -4px;
+}
+
+.win-btn:disabled {
+  color: #555555;
+  cursor: not-allowed;
+}
+
+.win-btn-primary {
+  background-color: #00aaaa;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: inset 2px 2px 0px #ffffff, inset -2px -2px 0px #005555;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.win-btn-primary:hover:not(:disabled) {
+  background-color: #ffff55;
+  color: #000000;
+}
+
+.win-btn-primary:active:not(:disabled) {
+  background-color: #000000;
+  color: #ffff55;
+  box-shadow: none;
+}
+
+.win-input {
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.win-input:focus {
+  outline: 2px solid #0000aa;
+  outline-offset: -2px;
+  background-color: #ffffff;
+}
+
+/* Classic scrollbar styling for crisp retro panes */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #aaaaaa;
+  border-left: 2px solid #000000;
+  border-top: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ffffff;
+  border: 2px solid #000000;
+}
